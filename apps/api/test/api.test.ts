@@ -281,6 +281,23 @@ describe('review, scheduling and notifications', () => {
     expect(adminResponse.status).toBe(403);
   });
 
+  it('sends fresh confirmation messages when the secretary reschedules', async () => {
+    const response = await secretary
+      .post(`/api/requests/${requestId}/reschedule`)
+      .send({ assignedDate: futureDay, assignedTime: '11:30' });
+    expect(response.status).toBe(201);
+    expect(response.body.assignedTime).toBe('11:30');
+
+    const notifications = response.body.notifications as Array<{
+      channel: string;
+      status: string;
+    }>;
+    expect(notifications).toHaveLength(4);
+    const resent = notifications.slice(-2);
+    expect(resent.map((item) => item.channel).sort()).toEqual(['EMAIL', 'WHATSAPP']);
+    expect(resent.every((item) => item.status === 'DELIVERED')).toBe(true);
+  });
+
   it('finds the record through combinable filters', async () => {
     const response = await secretary.get(
       `/api/requests?q=${encodeURIComponent(reference)}&status=APPROVED&assignedFrom=${futureDay}&assignedTo=${futureDay}`,

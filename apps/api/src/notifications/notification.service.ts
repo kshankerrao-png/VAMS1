@@ -76,7 +76,7 @@ export class NotificationService {
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
-  async queueForApproval(
+  async queueConfirmation(
     requestId: string,
     visitor: { email: string; mobile: string },
     actor: AuthUser,

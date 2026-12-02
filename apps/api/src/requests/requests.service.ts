@@ -505,7 +505,7 @@ export class RequestsService {
         throw conflict('ILLEGAL_TRANSITION', 'This request has already been decided.');
       }
 
-      await this.notifications.queueForApproval(
+      await this.notifications.queueConfirmation(
         id,
         { email: row.visitor_email, mobile: row.visitor_mobile },
         actor,
@@ -603,7 +603,7 @@ export class RequestsService {
       throw badRequest('SLOT_IN_PAST', 'Choose a future date and time', 'Appointment slots must be in the future.');
     }
     const timestamp = nowIso();
-    await this.db.transaction(async () => {
+    const result = await this.db.transaction(async () => {
       const row = await this.findRow(id);
       if (!row) throw notFound('Request', 'REQUEST_NOT_FOUND');
       if (row.status !== 'APPROVED') {
@@ -639,7 +639,27 @@ export class RequestsService {
         },
         ...context,
       });
+      await this.notifications.queueConfirmation(
+        id,
+        { email: row.visitor_email, mobile: row.visitor_mobile },
+        actor,
+        context,
+      );
+      return await this.detail(id);
     });
+
+    if (this.worker.enabled) {
+      this.worker.kick();
+      return result;
+    }
+
+    try {
+      await this.worker.drainAll(4);
+    } catch (error) {
+      this.logger.error(
+        `Inline notification dispatch failed: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
     return await this.detail(id);
   }
 

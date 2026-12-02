@@ -67,8 +67,9 @@ use.
   optimistic UI, server-side idempotency (`Idempotency-Key`) and a single atomic transaction covering
   the decision, notification outbox and audit entry.
 - Reject with a recorded reason.
-- Reschedule for approved appointments; **Mark Materialized** becomes available after the slot and
-  records the visitor's time-in.
+- Reschedule for approved appointments (Secretary only); it records the new slot and re-sends email
+  and WhatsApp confirmations. **Mark Materialized** becomes available after the slot and records the
+  visitor's time-in.
 - Status lifecycle enforced by an explicit state machine (`PENDING_APPROVAL → APPROVED / REJECTED`,
   `APPROVED → MATERIALIZED`, reschedule keeps approved). Illegal transitions return `409`.
 
@@ -271,8 +272,8 @@ The repository code is organized so these are infrastructure swaps, not product 
 ## Known limitations / next steps
 
 - **Attachments:** not implemented (blocked on PRD OQ-5). The MinIO/S3 adapter point is documented.
-- **Rejection and reschedule notifications:** intentionally not sent; PRD OQ-3 and the plan scope
-  decision. The UI states this explicitly.
+- **Rejection notifications:** intentionally not sent (PRD OQ-3); rescheduling now sends fresh email
+  and WhatsApp confirmation messages for the new slot.
 - **Legacy paper migration:** not included (PRD OQ-1).
 - **PostgreSQL/Redis migration:** schema and queue abstractions are centralized, but a production
   migration would add Postgres migrations, a Redis-backed queue and integration test parity.
