@@ -188,19 +188,19 @@ export function SectionCard({
 }) {
   return (
     <Card className={className}>
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 px-5 py-4">
-        <div className="flex items-start gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 px-4 py-4 sm:px-5">
+        <div className="flex min-w-0 items-start gap-3">
           {Icon ? (
-            <span className="flex size-9 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
               <Icon className="size-4.5" />
             </span>
           ) : null}
-          <div>
-            <h2 className="text-sm font-bold tracking-wide text-slate-800">{title}</h2>
-            {description ? <p className="mt-0.5 text-xs text-slate-500">{description}</p> : null}
+          <div className="min-w-0">
+            <h2 className="break-words text-sm font-bold tracking-wide text-slate-800">{title}</h2>
+            {description ? <p className="mt-0.5 break-words text-xs text-slate-500">{description}</p> : null}
           </div>
         </div>
-        {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+        {actions ? <div className="flex max-w-full flex-wrap items-center gap-2">{actions}</div> : null}
       </div>
       <div className={cn('p-5', bodyClassName)}>{children}</div>
     </Card>
@@ -273,12 +273,12 @@ export function PageHeader({
 }) {
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-      <div>
+      <div className="min-w-0 max-w-full">
         {breadcrumb}
-        <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">{title}</h1>
-        {description ? <p className="mt-1 max-w-3xl text-sm text-slate-500">{description}</p> : null}
+        <h1 className="break-words text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">{title}</h1>
+        {description ? <p className="mt-1 max-w-3xl break-words text-sm text-slate-500">{description}</p> : null}
       </div>
-      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions ? <div className="flex max-w-full flex-wrap items-center gap-2">{actions}</div> : null}
     </div>
   );
 }
@@ -333,10 +333,10 @@ export function Modal({
           wide ? 'sm:max-w-3xl' : 'sm:max-w-lg',
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4">
-          <div>
-            <h2 className="text-base font-bold text-slate-900">{title}</h2>
-            {description ? <p className="mt-0.5 text-xs text-slate-500">{description}</p> : null}
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-4 py-4 sm:px-5">
+          <div className="min-w-0">
+            <h2 className="break-words text-base font-bold text-slate-900">{title}</h2>
+            {description ? <p className="mt-0.5 break-words text-xs text-slate-500">{description}</p> : null}
           </div>
           <button
             type="button"
@@ -347,9 +347,9 @@ export function Modal({
             <X className="size-4" />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
+        <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-5">{children}</div>
         {footer ? (
-          <div className="flex flex-wrap justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-3.5">
+          <div className="flex flex-wrap justify-end gap-2 border-t border-slate-200 bg-slate-50 px-4 py-3.5 sm:px-5 [&>button]:flex-1 sm:[&>button]:flex-none">
             {footer}
           </div>
         ) : null}
@@ -488,7 +488,7 @@ export function Tabs<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <div className="flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1">
+    <div className="flex max-w-full min-w-0 flex-wrap gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1">
       {tabs.map((tab) => (
         <button
           key={tab.value}

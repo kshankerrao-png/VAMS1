@@ -28,8 +28,8 @@ export function SchedulePrintPage() {
             Back to reports
           </Button>
         </Link>
-        <div className="flex items-center gap-2">
-          <div className="w-40">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="w-40 max-w-full">
             <Input
               type="date"
               value={date}
@@ -53,7 +53,7 @@ export function SchedulePrintPage() {
           {errorMessage(scheduleQuery.error)}
         </div>
       ) : schedule ? (
-        <article className="print-sheet mx-auto max-w-4xl rounded-xl border border-slate-300 bg-white p-8 shadow-lg sm:p-10">
+        <article className="print-sheet mx-auto w-full max-w-4xl overflow-hidden rounded-xl border border-slate-300 bg-white p-4 shadow-lg sm:p-10">
           <header className="border-b-2 border-slate-800 pb-4 text-center">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">
               Government of Telangana
@@ -71,7 +71,7 @@ export function SchedulePrintPage() {
             <p>
               <span className="font-semibold text-slate-700">Date:</span> {formatDate(schedule.date)}
             </p>
-            <p className="text-right">
+            <p className="break-words text-right">
               <span className="font-semibold text-slate-700">Venue:</span> {schedule.venue}
             </p>
           </div>
@@ -84,7 +84,8 @@ export function SchedulePrintPage() {
               />
             </div>
           ) : (
-            <table className="mt-5 w-full border-collapse text-xs">
+            <div className="mt-5 overflow-x-auto print:overflow-visible">
+              <table className="w-full min-w-[680px] border-collapse text-xs print:min-w-0">
               <thead>
                 <tr className="bg-slate-100">
                   <th className="border border-slate-300 px-2 py-2 text-left font-bold">Time</th>
@@ -121,10 +122,11 @@ export function SchedulePrintPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+              </table>
+            </div>
           )}
 
-          <footer className="mt-16 grid grid-cols-2 gap-10 text-center text-[11px]">
+          <footer className="mt-16 grid grid-cols-1 gap-6 text-center text-[11px] sm:grid-cols-2 sm:gap-10">
             <div>
               <div className="mx-auto mt-8 w-44 border-t border-slate-700 pt-1">Peshi In-charge</div>
             </div>

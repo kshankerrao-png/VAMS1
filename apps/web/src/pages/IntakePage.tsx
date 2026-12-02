@@ -255,14 +255,14 @@ export function IntakePage() {
                             <Phone className="size-3" />
                             {match.mobile}
                           </span>
-                          <span className="inline-flex items-center gap-1">
-                            <Mail className="size-3" />
-                            {match.email}
+                          <span className="inline-flex min-w-0 items-center gap-1">
+                            <Mail className="size-3 shrink-0" />
+                            <span className="break-all">{match.email}</span>
                           </span>
                           <span>{match.requestCount} previous request(s)</span>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                         {match.matchFields.slice(0, 2).map((field) => (
                           <Badge key={field} tone="blue" className="capitalize">
                             {field}
@@ -434,11 +434,16 @@ export function IntakePage() {
                 Saving sends the request to <span className="font-semibold">Pending Approval</span> for
                 the Secretary.
               </p>
-              <div className="flex items-center gap-2">
-                <Button type="button" variant="outline" onClick={clearProfile}>
+              <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full sm:w-auto"
+                  onClick={clearProfile}
+                >
                   Clear form
                 </Button>
-                <Button type="submit" loading={saving}>
+                <Button type="submit" className="w-full sm:w-auto" loading={saving}>
                   <UserPlus className="size-4" />
                   Save request
                 </Button>

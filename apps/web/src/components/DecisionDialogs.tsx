@@ -224,10 +224,10 @@ export function RejectDialog({
       description={`${request.reference} · ${request.visitorName}`}
       footer={
         <>
-          <Button variant="outline" onClick={onClose}>
+          <Button variant="outline" className="flex-1 sm:flex-none" onClick={onClose}>
             Cancel
           </Button>
-          <Button variant="danger" onClick={() => mutation.mutate()} loading={mutation.isPending}>
+          <Button variant="danger" className="flex-1 sm:flex-none" onClick={() => mutation.mutate()} loading={mutation.isPending}>
             <XCircle className="size-4" />
             Reject request
           </Button>
@@ -303,10 +303,10 @@ export function MaterializeDialog({
       description={`${request.reference} · ${request.visitorName}`}
       footer={
         <>
-          <Button variant="outline" onClick={onClose}>
+          <Button variant="outline" className="flex-1 sm:flex-none" onClick={onClose}>
             Cancel
           </Button>
-          <Button onClick={() => mutation.mutate()} loading={mutation.isPending}>
+          <Button className="flex-1 sm:flex-none" onClick={() => mutation.mutate()} loading={mutation.isPending}>
             <LogIn className="size-4" />
             Mark materialized
           </Button>

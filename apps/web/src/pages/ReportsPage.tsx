@@ -84,7 +84,7 @@ export function ReportsPage() {
       />
 
       <SectionCard title="Reporting period" icon={CalendarDays}>
-        <div className="grid gap-3 sm:grid-cols-[170px_170px_1fr]">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[170px_170px_1fr]">
           <Field label="From">
             <Input type="date" value={from} max={to} onChange={(event) => setFrom(event.target.value)} />
           </Field>
