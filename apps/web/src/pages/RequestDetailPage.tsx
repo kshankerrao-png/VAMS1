@@ -165,8 +165,8 @@ export function RequestDetailPage() {
       />
 
       <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="min-w-0 space-y-5">
-          <SectionCard title="Visit particulars" icon={ClipboardList}>
+        <div className="contents min-w-0 space-y-5 xl:block">
+          <SectionCard className="order-3" title="Visit particulars" icon={ClipboardList}>
             <div className="grid gap-4 text-sm sm:grid-cols-2">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Purpose of visit</p>
@@ -200,6 +200,7 @@ export function RequestDetailPage() {
           </SectionCard>
 
           <SectionCard
+            className="order-4"
             title="Appointment"
             description="Slot assignment and decision details."
             icon={CalendarClock}
@@ -268,6 +269,7 @@ export function RequestDetailPage() {
           </SectionCard>
 
           <SectionCard
+            className="order-5"
             title="Notifications"
             description="Delivery status per channel. Failures can be retried without changing the decision."
             icon={Send}
@@ -320,6 +322,7 @@ export function RequestDetailPage() {
           </SectionCard>
 
           <SectionCard
+            className="order-6"
             title="Visitor history"
             description="All requests from this visitor, newest first."
             icon={History}
@@ -377,6 +380,7 @@ export function RequestDetailPage() {
 
           {showAuditTrail ? (
             <SectionCard
+              className="order-7"
               title="Audit trail"
               description="Every action is hash-chained and cannot be edited."
               icon={ShieldCheck}
@@ -425,8 +429,8 @@ export function RequestDetailPage() {
           ) : null}
         </div>
 
-        <aside className="order-first min-w-0 space-y-5 xl:order-none">
-          <SectionCard title="Actions" icon={CheckCircle2}>
+        <aside className="contents min-w-0 space-y-5 xl:block">
+          <SectionCard className="order-1" title="Actions" icon={CheckCircle2}>
             <div className="space-y-2">
               {canDecide || canSchedule ? (
                 <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
@@ -479,7 +483,7 @@ export function RequestDetailPage() {
             </div>
           </SectionCard>
 
-          <Card className="p-4">
+          <Card className="order-2 p-4">
             <div className="flex items-center gap-2">
               <span className="flex size-9 items-center justify-center rounded-full bg-brand-50 text-brand-700">
                 <UserRound className="size-4" />
@@ -506,7 +510,7 @@ export function RequestDetailPage() {
             </div>
           </Card>
 
-          <Card className="p-4">
+          <Card className="order-8 p-4">
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Record</p>
             <dl className="mt-2 space-y-1.5 text-[12px]">
               <DetailRow label="Reference" value={request.reference} />
@@ -516,7 +520,7 @@ export function RequestDetailPage() {
             </dl>
           </Card>
 
-          <Card className="p-4">
+          <Card className="order-9 p-4">
             <p className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600">
               <FileText className="size-3.5 text-slate-400" />
               Confirmation message
