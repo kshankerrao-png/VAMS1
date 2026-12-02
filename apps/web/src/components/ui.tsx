@@ -166,7 +166,7 @@ export function Card({
   children: ReactNode;
   className?: string;
 }) {
-  return <div className={cn('card-base', className)}>{children}</div>;
+  return <div className={cn('card-base min-w-0', className)}>{children}</div>;
 }
 
 export function SectionCard({

@@ -196,8 +196,8 @@ export function IntakePage() {
         }
       />
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="space-y-5">
+      <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0 space-y-5">
           <SectionCard
             title="Find an existing visitor"
             description="Search by name, mobile, email, designation or organisation."
@@ -467,7 +467,7 @@ export function IntakePage() {
               ) : history.length === 0 ? (
                 <EmptyState title="No earlier visits" description="This is the visitor's first request." />
               ) : (
-                <div className="overflow-x-auto">
+                <div className="max-w-full overflow-x-auto">
                   <table className="table-base min-w-[560px]">
                     <thead>
                       <tr>
@@ -504,7 +504,7 @@ export function IntakePage() {
           ) : null}
         </div>
 
-        <aside className="space-y-5">
+        <aside className="min-w-0 space-y-5">
           <Card className="p-4">
             <div className="flex items-center gap-2">
               <span className="flex size-8 items-center justify-center rounded-lg bg-brand-50 text-brand-700">

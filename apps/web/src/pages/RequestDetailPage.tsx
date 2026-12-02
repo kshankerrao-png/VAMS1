@@ -164,8 +164,8 @@ export function RequestDetailPage() {
         }
       />
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="space-y-5">
+      <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="min-w-0 space-y-5">
           <SectionCard title="Visit particulars" icon={ClipboardList}>
             <div className="grid gap-4 text-sm sm:grid-cols-2">
               <div>
@@ -279,7 +279,7 @@ export function RequestDetailPage() {
                 description="Confirmations are queued automatically when the Secretary approves the appointment."
               />
             ) : (
-              <div className="overflow-x-auto">
+              <div className="max-w-full overflow-x-auto">
                 <table className="table-base min-w-[600px]">
                   <thead>
                     <tr>
@@ -328,7 +328,7 @@ export function RequestDetailPage() {
             {request.history.length === 0 ? (
               <EmptyState title="First request from this visitor" />
             ) : (
-              <div className="overflow-x-auto">
+              <div className="max-w-full overflow-x-auto">
                 <table className="table-base min-w-[600px]">
                   <thead>
                     <tr>
@@ -425,7 +425,7 @@ export function RequestDetailPage() {
           ) : null}
         </div>
 
-        <aside className="order-first space-y-5 xl:order-none">
+        <aside className="order-first min-w-0 space-y-5 xl:order-none">
           <SectionCard title="Actions" icon={CheckCircle2}>
             <div className="space-y-2">
               {canDecide || canSchedule ? (
