@@ -120,11 +120,14 @@ export function RequestDetailPage() {
 
   const request = detailQuery.data;
   const canDecide = can('request:decide') && request.status === 'PENDING_APPROVAL';
-  const canSchedule = can('request:schedule') && request.status === 'APPROVED';
+  const canReschedule = can('request:schedule') && request.status === 'APPROVED';
   const slotPassed =
     request.status === 'APPROVED' &&
     isSlotInPast(request.assignedDate, request.assignedTime);
   const canMaterialize = can('request:materialize') && slotPassed;
+  const awaitingMaterialize =
+    request.status === 'APPROVED' && !slotPassed && can('request:materialize');
+  const hasActionButtons = canDecide || canReschedule || canMaterialize;
   const showAuditTrail = user?.role !== 'SECRETARY';
   const audits = showAllAudits ? request.audits : request.audits.slice(0, 8);
   const target = {
@@ -432,7 +435,7 @@ export function RequestDetailPage() {
         <aside className="contents min-w-0 space-y-5 xl:block">
           <SectionCard className="order-1" title="Actions" icon={CheckCircle2}>
             <div className="space-y-2">
-              {canDecide || canSchedule ? (
+              {hasActionButtons ? (
                 <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
                   {canDecide ? (
                     <>
@@ -450,23 +453,21 @@ export function RequestDetailPage() {
                       </Button>
                     </>
                   ) : null}
-                  {canSchedule ? (
-                    <>
-                      <Button variant="secondary" className="w-full" onClick={() => setDialog('reschedule')}>
-                        <RotateCw className="size-4" />
-                        Reschedule
-                      </Button>
-                      {canMaterialize ? (
-                        <Button className="w-full" onClick={() => setDialog('materialize')}>
-                          <LogIn className="size-4" />
-                          Mark materialized
-                        </Button>
-                      ) : null}
-                    </>
+                  {canReschedule ? (
+                    <Button variant="secondary" className="w-full" onClick={() => setDialog('reschedule')}>
+                      <RotateCw className="size-4" />
+                      Reschedule
+                    </Button>
+                  ) : null}
+                  {canMaterialize ? (
+                    <Button className="w-full" onClick={() => setDialog('materialize')}>
+                      <LogIn className="size-4" />
+                      Mark materialized
+                    </Button>
                   ) : null}
                 </div>
               ) : null}
-              {!canDecide && !canSchedule ? (
+              {!hasActionButtons && !awaitingMaterialize ? (
                 <p className="rounded-lg bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-500">
                   {request.status === 'PENDING_APPROVAL'
                     ? 'Only the Secretary can approve or reject this request.'
@@ -475,7 +476,7 @@ export function RequestDetailPage() {
                       : 'This request is final. Its record remains available for audit and reporting.'}
                 </p>
               ) : null}
-              {request.status === 'APPROVED' && !slotPassed && can('request:materialize') ? (
+              {awaitingMaterialize ? (
                 <p className="text-[10px] leading-relaxed text-slate-400">
                   “Mark materialized” becomes available after the assigned slot.
                 </p>

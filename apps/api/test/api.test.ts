@@ -272,6 +272,15 @@ describe('review, scheduling and notifications', () => {
     expect(response.body.code).toBe('SLOT_NOT_REACHED');
   });
 
+  it('allows only the secretary to reschedule an approved appointment', async () => {
+    const body = { assignedDate: futureDay, assignedTime: '11:30' };
+    const peshiResponse = await peshi.post(`/api/requests/${requestId}/reschedule`).send(body);
+    expect(peshiResponse.status).toBe(403);
+
+    const adminResponse = await admin.post(`/api/requests/${requestId}/reschedule`).send(body);
+    expect(adminResponse.status).toBe(403);
+  });
+
   it('finds the record through combinable filters', async () => {
     const response = await secretary.get(
       `/api/requests?q=${encodeURIComponent(reference)}&status=APPROVED&assignedFrom=${futureDay}&assignedTo=${futureDay}`,

@@ -33,7 +33,6 @@ export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     'request:create',
     'request:read',
     'visitor:update',
-    'request:schedule',
     'request:materialize',
   ],
   SECRETARY: [
@@ -50,7 +49,6 @@ export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   ADMIN: [
     'request:read',
     'visitor:update',
-    'request:schedule',
     'request:materialize',
     'register:export',
     'report:read',
