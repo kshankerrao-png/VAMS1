@@ -153,8 +153,8 @@ export function DashboardPage() {
         ))}
       </div>
 
-      <div className="mt-5 grid gap-5 xl:grid-cols-3">
-        <div className="space-y-5 xl:col-span-2">
+      <div className="mt-5 grid min-w-0 gap-5 lg:grid-cols-2">
+        <div className="min-w-0 space-y-5">
           {can('request:decide') ? (
             <SectionCard
               title="Awaiting the Secretary's review"
@@ -207,6 +207,7 @@ export function DashboardPage() {
             </SectionCard>
           ) : (
             <SectionCard
+              className="min-w-0"
               title="Latest register activity"
               description="Requests recently entered at the peshi."
               icon={Users}
@@ -257,6 +258,7 @@ export function DashboardPage() {
           )}
 
           <SectionCard
+            className="min-w-0"
             title="Requests by status"
             description="All-time distribution across the four register lists."
             icon={Users}
@@ -270,10 +272,18 @@ export function DashboardPage() {
                   const total = stats?.totalRequests || 1;
                   const percent = Math.round((Number(count) / total) * 100);
                   return (
-                    <div key={status}>
-                      <div className="mb-1 flex items-center justify-between text-xs">
-                        <span className="font-medium text-slate-600">{STATUS_LABELS[typed]}</span>
-                        <span className="tabular-nums text-slate-500">
+                    <Link
+                      key={status}
+                      to={`/register?status=${status}`}
+                      title={`Show ${STATUS_LABELS[typed]} requests`}
+                      className="group -mx-2 block rounded-lg px-2 py-1.5 transition hover:bg-slate-50"
+                    >
+                      <div className="mb-1 flex items-center justify-between gap-2 text-xs">
+                        <span className="flex min-w-0 items-center gap-1.5 font-medium text-slate-600">
+                          <span className="truncate">{STATUS_LABELS[typed]}</span>
+                          <ChevronRight className="size-3 shrink-0 text-slate-300 opacity-0 transition group-hover:opacity-100" />
+                        </span>
+                        <span className="shrink-0 tabular-nums text-slate-500">
                           {count} · {percent}%
                         </span>
                       </div>
@@ -291,7 +301,7 @@ export function DashboardPage() {
                           style={{ width: `${Math.max(2, percent)}%` }}
                         />
                       </div>
-                    </div>
+                    </Link>
                   );
                 })}
                 <p className="pt-1 text-[11px] text-slate-400">
@@ -302,8 +312,8 @@ export function DashboardPage() {
           </SectionCard>
         </div>
 
-        <div className="space-y-5">
-          <Card className="overflow-hidden border-brand-700 bg-gradient-to-br from-brand-800 via-brand-900 to-brand-950 text-white shadow-lg">
+        <div className="min-w-0 space-y-5">
+          <Card className="w-full min-w-0 overflow-hidden border-brand-700 bg-gradient-to-br from-brand-800 via-brand-900 to-brand-950 text-white shadow-lg">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 px-5 py-4">
               <div className="flex items-start gap-3">
                 <span className="flex size-9 items-center justify-center rounded-lg bg-white/15 text-white ring-1 ring-white/20">
@@ -364,6 +374,7 @@ export function DashboardPage() {
           </Card>
 
           <SectionCard
+            className="min-w-0"
             title="Next 7 days"
             description="Approved appointments by date. Select a day to open it in the register."
             icon={CalendarClock}
@@ -387,8 +398,8 @@ export function DashboardPage() {
                     to={`/register?assignedFrom=${day.date}&assignedTo=${day.date}`}
                     className="flex items-center justify-between gap-3 px-4 py-2.5 transition hover:bg-slate-50 sm:px-5"
                   >
-                    <span className="text-xs font-medium text-slate-600">{formatDate(day.date)}</span>
-                    <span className="flex items-center gap-2">
+                    <span className="min-w-0 truncate text-xs font-medium text-slate-600">{formatDate(day.date)}</span>
+                    <span className="flex shrink-0 items-center gap-2">
                       <Badge tone={day.count > 0 ? 'blue' : 'slate'}>{day.count} booked</Badge>
                       <ChevronRight className="size-3.5 text-slate-300" />
                     </span>
@@ -400,18 +411,19 @@ export function DashboardPage() {
 
           {summary ? (
             <SectionCard
+              className="min-w-0"
               title="Notification health"
               description="Delivery performance in the selected period."
               icon={BellRing}
             >
-              <div className="grid grid-cols-2 gap-2 text-center">
+              <div className="grid min-w-0 grid-cols-2 gap-2 text-center">
                 {[
                   { label: 'Delivered', value: summary.notifications.delivered, tone: 'text-emerald-700' },
                   { label: 'Sent', value: summary.notifications.sent, tone: 'text-sky-700' },
                   { label: 'Queued', value: summary.notifications.queued, tone: 'text-amber-700' },
                   { label: 'Failed', value: summary.notifications.failed, tone: 'text-rose-700' },
                 ].map((item) => (
-                  <div key={item.label} className="rounded-lg border border-slate-100 bg-white p-2.5">
+                  <div key={item.label} className="min-w-0 rounded-lg border border-slate-100 bg-white p-2.5">
                     <p className={`text-lg font-bold tabular-nums ${item.tone}`}>{item.value}</p>
                     <p className="text-[10px] uppercase tracking-wider text-slate-400">{item.label}</p>
                   </div>
