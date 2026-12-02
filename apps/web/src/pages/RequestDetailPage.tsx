@@ -170,7 +170,7 @@ export function RequestDetailPage() {
             <div className="grid gap-4 text-sm sm:grid-cols-2">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Purpose of visit</p>
-                <p className="mt-1 whitespace-pre-wrap text-[13px] leading-relaxed text-slate-700">
+                <p className="mt-1 whitespace-pre-wrap break-words text-[13px] leading-relaxed text-slate-700">
                   {request.purpose}
                 </p>
               </div>
@@ -179,7 +179,7 @@ export function RequestDetailPage() {
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     Persons accompanying
                   </p>
-                  <p className="mt-0.5 text-[13px] text-slate-700">
+                  <p className="mt-0.5 break-words text-[13px] text-slate-700">
                     {request.accompanyingCount > 0
                       ? `${request.accompanyingCount}${request.accompanyingNames ? ` — ${request.accompanyingNames}` : ''}`
                       : 'None'}
@@ -189,11 +189,11 @@ export function RequestDetailPage() {
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     Documents for reference
                   </p>
-                  <p className="mt-0.5 text-[13px] text-slate-700">{request.documentsReference ?? '—'}</p>
+                  <p className="mt-0.5 break-words text-[13px] text-slate-700">{request.documentsReference ?? '—'}</p>
                 </div>
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Remarks</p>
-                  <p className="mt-0.5 text-[13px] text-slate-700">{request.remarks ?? '—'}</p>
+                  <p className="mt-0.5 break-words text-[13px] text-slate-700">{request.remarks ?? '—'}</p>
                 </div>
               </div>
             </div>
@@ -402,7 +402,7 @@ export function RequestDetailPage() {
                           <p className="text-[13px] font-semibold text-slate-800">
                             {actionLabel(entry.action)}
                           </p>
-                          <span className="text-[10px] text-slate-400">
+                          <span className="min-w-0 break-words text-[10px] text-slate-400">
                             {entry.actorName} · {formatDateTime(entry.createdAt)}
                           </span>
                         </div>
@@ -518,8 +518,8 @@ export function RequestDetailPage() {
               Confirmation message
             </p>
             <div className="mt-2 space-y-1 text-[11px] text-slate-500">
-              <p>Email: {request.visitorEmail}</p>
-              <p>WhatsApp: {request.visitor.mobile}</p>
+              <p className="break-all">Email: {request.visitorEmail}</p>
+              <p className="break-words">WhatsApp: {request.visitor.mobile}</p>
               <p className="text-slate-400">
                 Uses the active templates configured by the administrator.
               </p>
@@ -547,8 +547,8 @@ export function RequestDetailPage() {
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
-      <dt className="text-slate-400">{label}</dt>
-      <dd className="text-right font-medium text-slate-700">{value}</dd>
+      <dt className="shrink-0 text-slate-400">{label}</dt>
+      <dd className="min-w-0 break-words text-right font-medium text-slate-700">{value}</dd>
     </div>
   );
 }
