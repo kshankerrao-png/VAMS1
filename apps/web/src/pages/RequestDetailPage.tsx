@@ -428,35 +428,39 @@ export function RequestDetailPage() {
         <aside className="order-first space-y-5 xl:order-none">
           <SectionCard title="Actions" icon={CheckCircle2}>
             <div className="space-y-2">
-              {canDecide ? (
-                <>
-                  <Button className="w-full" onClick={() => setDialog('approve')}>
-                    <CheckCircle2 className="size-4" />
-                    Approve &amp; assign slot
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="w-full text-rose-600"
-                    onClick={() => setDialog('reject')}
-                  >
-                    <XCircle className="size-4" />
-                    Reject request
-                  </Button>
-                </>
-              ) : null}
-              {canSchedule ? (
-                <>
-                  <Button variant="secondary" className="w-full" onClick={() => setDialog('reschedule')}>
-                    <RotateCw className="size-4" />
-                    Reschedule
-                  </Button>
-                  {canMaterialize ? (
-                    <Button className="w-full" onClick={() => setDialog('materialize')}>
-                      <LogIn className="size-4" />
-                      Mark materialized
-                    </Button>
+              {canDecide || canSchedule ? (
+                <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
+                  {canDecide ? (
+                    <>
+                      <Button className="w-full" onClick={() => setDialog('approve')}>
+                        <CheckCircle2 className="size-4" />
+                        Approve &amp; assign slot
+                      </Button>
+                      <Button
+                        variant="outline"
+                        className="w-full text-rose-600"
+                        onClick={() => setDialog('reject')}
+                      >
+                        <XCircle className="size-4" />
+                        Reject request
+                      </Button>
+                    </>
                   ) : null}
-                </>
+                  {canSchedule ? (
+                    <>
+                      <Button variant="secondary" className="w-full" onClick={() => setDialog('reschedule')}>
+                        <RotateCw className="size-4" />
+                        Reschedule
+                      </Button>
+                      {canMaterialize ? (
+                        <Button className="w-full" onClick={() => setDialog('materialize')}>
+                          <LogIn className="size-4" />
+                          Mark materialized
+                        </Button>
+                      ) : null}
+                    </>
+                  ) : null}
+                </div>
               ) : null}
               {!canDecide && !canSchedule ? (
                 <p className="rounded-lg bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-500">
@@ -557,7 +561,7 @@ function IconRow({ icon: Icon, value }: { icon: typeof Phone; value: string }) {
   return (
     <div className="flex items-start gap-2 text-slate-600">
       <Icon className="mt-0.5 size-3.5 shrink-0 text-slate-400" />
-      <span className="break-words">{value}</span>
+      <span className="min-w-0 break-all">{value}</span>
     </div>
   );
 }
