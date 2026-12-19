@@ -53,9 +53,9 @@ export function LoginPage() {
         <div className="grid w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-white/20 md:grid-cols-2 lg:grid-cols-[1.05fr_1fr]">
           <section className="flex flex-col items-center justify-center bg-gradient-to-br from-[#eef6ff] via-[#e7f2ff] to-[#d8e8fc] px-6 py-8 text-center sm:px-10 md:py-12">
             <p className="text-[10px] font-bold uppercase leading-relaxed tracking-[0.16em] text-[#1b62c9] sm:text-[11px]">
-              e-Governance Initiative
+              Transport Roads &amp;
               <br />
-              by ITE&amp;C Department
+              Buildings Department
             </p>
             <img
               src="/logo.png"
