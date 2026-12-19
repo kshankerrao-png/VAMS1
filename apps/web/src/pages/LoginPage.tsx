@@ -69,7 +69,7 @@ export function LoginPage() {
             <span className="mt-3 block h-1 w-10 rounded-full bg-[#1565d8]" />
             <p className="mt-4 text-sm font-bold text-slate-800">Telangana Secretariat</p>
             <p className="mt-0.5 text-xs text-slate-600">Government of Telangana</p>
-            <p className="mt-8 text-[10px] text-slate-500">Designed &amp; Developed by ITE&amp;C Department</p>
+            <p className="mt-8 text-[10px] text-slate-500">Designed &amp; Developed by T,R&amp;B Dept.</p>
           </section>
 
           <section className="flex flex-col justify-center bg-white px-6 py-8 sm:px-10 md:py-12 lg:px-14">
