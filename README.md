@@ -269,6 +269,12 @@ The repository code is organized so these are infrastructure swaps, not product 
 
 ---
 
+## Credits
+
+- Login background photo: "Dr. B.R. Ambedkar Telangana State Secretariat Hyderabad (55289)" by
+  Kavali Chandrakanth KCK, Wikimedia Commons, licensed under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Known limitations / next steps
 
 - **Attachments:** not implemented (blocked on PRD OQ-5). The MinIO/S3 adapter point is documented.
